@@ -1,0 +1,11 @@
+Config: config3_odom_imu_gps
+Amostras pareadas: 2976
+Duracao: 102.6 s
+Comprimento da trajetoria (GT): 18.90 m
+RMSE de posicao: 0.0054 m
+Erro medio de posicao: 0.0029 m
+Erro maximo de posicao: 0.0488 m
+Erro final de posicao: 0.0005 m
+RMSE de orientacao: 0.223 deg
+Erro final de orientacao: 0.000 deg
+Alinhamento de origem: True

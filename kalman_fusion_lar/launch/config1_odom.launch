@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!-- CONFIG 1: somente odometria das rodas (/wheel/odom) -->
+<launch>
+  <arg name="config_name" default="config1_odom"/>
+  <arg name="output_dir"  default="$(env HOME)/lar_kalman_results"/>
+  <arg name="run_metrics" default="true"/>
+  <arg name="publish_gt"  default="true"/>  <!-- true se a sim NAO publicar /gt/odom -->
+
+  <!-- EKF: funde apenas a odometria das rodas -->
+  <node pkg="robot_localization" type="ekf_localization_node"
+        name="kf_ekf" clear_params="true" output="screen">
+    <rosparam command="load" file="$(find kalman_fusion_lar)/config/ekf_odom.yaml"/>
+    <remap from="odometry/filtered" to="/kf/odometry/filtered"/>
+  </node>
+
+  <!-- No de metricas: compara /odometry/filtered com /gt/odom -->
+  <!-- Ground truth: republica a pose verdadeira do Husky como /gt/odom -->
+  <node if="$(arg publish_gt)" pkg="kalman_fusion_lar"
+        type="gt_odom.py" name="gt_odom" output="screen">
+    <param name="model_name" value="husky"/>
+    <param name="topic"      value="/gt/odom"/>
+  </node>
+
+  <node if="$(arg run_metrics)" pkg="kalman_fusion_lar"
+        type="metrics_node.py" name="metrics_node" output="screen">
+    <param name="config_name"    value="$(arg config_name)"/>
+    <param name="output_dir"     value="$(arg output_dir)"/>
+    <param name="filtered_topic" value="/kf/odometry/filtered"/>
+    <param name="gt_topic"       value="/gt/odom"/>
+    <param name="align_origin"   value="true"/>
+    <param name="make_plots"     value="true"/>
+  </node>
+</launch>

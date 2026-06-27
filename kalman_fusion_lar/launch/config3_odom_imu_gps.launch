@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!-- CONFIG 3: odometria das rodas + IMU + GPS -->
+<launch>
+  <arg name="config_name" default="config3_odom_imu_gps"/>
+  <arg name="output_dir"  default="$(env HOME)/lar_kalman_results"/>
+  <arg name="run_metrics" default="true"/>
+  <arg name="publish_gt"  default="true"/>  <!-- true se a sim NAO publicar /gt/odom -->
+
+  <!-- EKF: funde odometria + IMU + GPS (/gps/odom) -->
+  <node pkg="robot_localization" type="ekf_localization_node"
+        name="kf_ekf" clear_params="true" output="screen">
+    <rosparam command="load" file="$(find kalman_fusion_lar)/config/ekf_odom_imu_gps.yaml"/>
+    <remap from="odometry/filtered" to="/kf/odometry/filtered"/>
+  </node>
+
+  <!-- navsat_transform: /fix (lat/long) -> /gps/odom (x/y, nav_msgs/Odometry) -->
+  <node pkg="robot_localization" type="navsat_transform_node"
+        name="navsat_transform" clear_params="true" output="screen">
+    <rosparam command="load" file="$(find kalman_fusion_lar)/config/navsat_transform.yaml"/>
+    <remap from="imu/data"          to="/imu/data"/>
+    <remap from="odometry/filtered" to="/kf/odometry/filtered"/>
+    <remap from="gps/fix"           to="/navsat/fix"/>
+    <remap from="odometry/gps"      to="/gps/odom"/>
+  </node>
+
+  <!-- Ground truth: republica a pose verdadeira do Husky como /gt/odom -->
+  <node if="$(arg publish_gt)" pkg="kalman_fusion_lar"
+        type="gt_odom.py" name="gt_odom" output="screen">
+    <param name="model_name" value="husky"/>
+    <param name="topic"      value="/gt/odom"/>
+  </node>
+
+  <node if="$(arg run_metrics)" pkg="kalman_fusion_lar"
+        type="metrics_node.py" name="metrics_node" output="screen">
+    <param name="config_name"    value="$(arg config_name)"/>
+    <param name="output_dir"     value="$(arg output_dir)"/>
+    <param name="filtered_topic" value="/kf/odometry/filtered"/>
+    <param name="gt_topic"       value="/gt/odom"/>
+    <param name="align_origin"   value="true"/>
+    <param name="make_plots"     value="true"/>
+  </node>
+</launch>

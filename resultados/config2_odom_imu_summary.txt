@@ -1,0 +1,11 @@
+Config: config2_odom_imu
+Amostras pareadas: 3886
+Duracao: 134.4 s
+Comprimento da trajetoria (GT): 30.19 m
+RMSE de posicao: 0.4880 m
+Erro medio de posicao: 0.4331 m
+Erro maximo de posicao: 1.1094 m
+Erro final de posicao: 1.1094 m
+RMSE de orientacao: 0.251 deg
+Erro final de orientacao: 0.029 deg
+Alinhamento de origem: True

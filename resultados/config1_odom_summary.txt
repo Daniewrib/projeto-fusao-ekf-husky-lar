@@ -1,0 +1,11 @@
+Config: config1_odom
+Amostras pareadas: 5375
+Duracao: 185.0 s
+Comprimento da trajetoria (GT): 24.05 m
+RMSE de posicao: 1.4267 m
+Erro medio de posicao: 0.8490 m
+Erro maximo de posicao: 4.4200 m
+Erro final de posicao: 1.4889 m
+RMSE de orientacao: 57.175 deg
+Erro final de orientacao: 166.949 deg
+Alinhamento de origem: True

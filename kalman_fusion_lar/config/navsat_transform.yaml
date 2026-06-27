@@ -1,0 +1,12 @@
+# ============================================================
+# navsat_transform_node  ->  converte /fix (lat/long) em /gps/odom (x/y)
+# ============================================================
+frequency: 30.0
+delay: 3.0
+magnetic_declination_radians: 0.0
+yaw_offset: 0.0                 # ajuste se a IMU nao seguir REP-103 (0 = leste)
+zero_altitude: true
+broadcast_utm_transform: false
+publish_filtered_gps: false
+use_odometry_yaw: false        # usa o yaw da IMU para alinhar o frame do GPS
+wait_for_datum: false          # datum = primeira leitura valida de GPS
